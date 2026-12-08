@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>My Agenda | Alan Sousa Silva</title>
+  <meta name="description" content="Scheduling, billing and practice management for clinics and independent professionals in Brazil.">
+  <meta name="theme-color" content="#0a0f1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="My Agenda | Alan Sousa Silva">
+  <meta property="og:description" content="Scheduling, billing and practice management for clinics and independent professionals in Brazil.">
+  <meta property="og:url" content="https://sousalan.github.io/portfolio/my-agenda.html">
+  <meta property="og:image" content="https://sousalan.github.io/portfolio/assets/img/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">Alan Sousa Silva</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects" aria-current="true">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap project-head">
+      <a class="back" href="index.html#projects">All projects</a>
+      <h1>My Agenda</h1>
+      <p class="lead">Scheduling, billing and practice management for clinics and independent professionals in Brazil.</p>
+      <p class="status">Web platform in production</p>
+      <div class="actions"><a class="btn" href="https://usemyagendaapp.com">Visit usemyagendaapp.com</a></div>
+    </div>
+    <div class="wrap project">
+      <nav class="toc" aria-label="On this page">
+        <ul>
+  <li><a href="#overview">Product Overview</a></li>
+  <li><a href="#problem">Business Problem</a></li>
+  <li><a href="#features">Key Features</a></li>
+  <li><a href="#stack">Technical Stack</a></li>
+  <li><a href="#architecture">System Architecture</a></li>
+  <li><a href="#screenshots">Real Product Screenshots</a></li>
+  <li><a href="#integrations">External Integrations</a></li>
+  <li><a href="#contribution">My Professional Contribution</a></li>
+  <li><a href="#results">Verified Results</a></li>
+  <li><a href="#status">Current Development Status</a></li>
+</ul>
+      </nav>
+      <div>
+<section id="overview">
+<h2>Product Overview</h2>
+<p>My Agenda is a multi-tenant SaaS for professionals with recurring appointments, such as psychologists, physiotherapists and nutritionists. It is built for solo practices and small clinics in Brazil.</p>
+<p>It is an administrative product, not a medical one. By design, it stores no clinical records.</p>
+</section>
+<section id="problem">
+<h2>Business Problem</h2>
+<p>Small practices often run on paper calendars, chat messages and spreadsheets. Appointments, no-shows, payments, receipts and accounting live in different places. My Agenda puts that administrative work in one system.</p>
+</section>
+<section id="features">
+<h2>Key Features</h2>
+<ul>
+  <li><strong>Scheduling:</strong> one-off and recurring sessions, waiting list, rescheduling, and late-cancellation and no-show rules.</li>
+  <li><strong>Reminders:</strong> automatic, 24 hours and 1 hour before each session.</li>
+  <li><strong>Patient area:</strong> sessions, payments, receipts and profile. Guardians can manage a minor's account.</li>
+  <li><strong>Finance:</strong> per-session, monthly and package billing, receipts, payouts to professionals and reports.</li>
+  <li><strong>Accountant:</strong> monthly export package and an optional read-only area.</li>
+  <li><strong>Clinic subscription:</strong> self-service sign-up, card billing, plan changes, coupons and a 14-day money-back guarantee.</li>
+  <li><strong>Public demo:</strong> a read-only copy of the real system with fictitious data.</li>
+</ul>
+</section>
+<section id="stack">
+<h2>Technical Stack</h2>
+<dl>
+  <div><dt>Language</dt><dd>TypeScript, JavaScript</dd></div>
+  <div><dt>Front end</dt><dd>Next.js 15, React 19, Tailwind CSS, Radix UI, TanStack Query, Zustand, React Hook Form, Zod, next-intl</dd></div>
+  <div><dt>Back end</dt><dd>NestJS 11, REST API, Passport/JWT, scheduled jobs</dd></div>
+  <div><dt>Database</dt><dd>MongoDB Atlas, Mongoose 8</dd></div>
+  <div><dt>Mobile</dt><dd>Capacitor 8 for Android and iOS, Codemagic</dd></div>
+  <div><dt>Cloud</dt><dd>AWS: ECS Fargate, CloudFront, Application Load Balancer, Route 53, ACM, S3, SES, ECR, Secrets Manager, CloudWatch</dd></div>
+  <div><dt>Delivery</dt><dd>Terraform, Docker, Turborepo, GitHub Actions with short-lived OIDC credentials</dd></div>
+  <div><dt>Quality</dt><dd>Jest, Supertest, Testing Library, secret scanning, dependency audit</dd></div>
+</dl>
+</section>
+<section id="architecture">
+<h2>System Architecture</h2>
+<p>The web app and the mobile shell use the same REST API, which checks the session, role and clinic before reading or writing data. Card details go directly to Stripe and never pass through the My Agenda servers.</p>
+<figure class="diagram"><a href="assets/img/my-agenda-architecture.webp"><img src="assets/img/my-agenda-architecture.webp" width="2200" height="1308" alt="My Agenda architecture: browsers and the mobile app connect through CloudFront and a load balancer to a Next.js web app and a NestJS API on ECS Fargate. The API uses MongoDB Atlas, S3, SES and Stripe Billing." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
+</section>
+<section id="screenshots">
+<h2>Real Product Screenshots</h2>
+<p class="muted">Real screens captured in a local environment. All people, companies and amounts are fictitious. On the demo screens, the demo banner, watermark and disabled-button styling were hidden, along with developer-tool buttons.</p>
+<div class="gallery">
+<figure class="reveal"><a href="assets/img/my-agenda-dashboard.webp"><img src="assets/img/my-agenda-dashboard.webp" width="1600" height="722" alt="My Agenda clinic dashboard with the week selector and three sessions for the day" loading="lazy"></a><figcaption>Clinic dashboard: the day's sessions (cropped). UI in Portuguese (Brazilian market).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/my-agenda-schedule.webp"><img src="assets/img/my-agenda-schedule.webp" width="1600" height="1000" alt="My Agenda weekly schedule with sessions grouped by day" loading="lazy"></a><figcaption>Weekly schedule: sessions by day, with status, format and recurrence. UI in Portuguese (Brazilian market).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/my-agenda-finance.webp"><img src="assets/img/my-agenda-finance.webp" width="1600" height="864" alt="My Agenda financial report filters and CSV export button" loading="lazy"></a><figcaption>Financial reports: filters by period, plan, payment method and professional (cropped). UI in Portuguese (Brazilian market).</figcaption></figure>
+<figure class="reveal phone"><a href="assets/img/my-agenda-patient.webp"><img src="assets/img/my-agenda-patient.webp" width="780" height="1688" alt="My Agenda patient area on a phone-sized screen with upcoming sessions and buttons to reschedule or cancel" loading="lazy"></a><figcaption>Patient area in a phone-sized browser: upcoming sessions, with the cancellation rule shown up front. UI in Portuguese (Brazilian market).</figcaption></figure>
+</div>
+</section>
+<section id="integrations">
+<h2>External Integrations</h2>
+<dl>
+  <div><dt>Stripe Billing</dt><dd>Clinic subscriptions by card. Enabled in production.</dd></div>
+  <div><dt>Amazon SES</dt><dd>Transactional email.</dd></div>
+  <div><dt>Google Analytics 4</dt><dd>Public website only, opt-in.</dd></div>
+  <div><dt>MyHub</dt><dd>Signed, read-only connector. No patient data is exposed.</dd></div>
+  <div><dt>Stripe Connect</dt><dd>Patient payments to clinics: implemented, switched off.</dd></div>
+  <div><dt>Mercado Pago</dt><dd>Adapter behind a feature flag.</dd></div>
+</dl>
+</section>
+<section id="contribution">
+<h2>My Professional Contribution</h2>
+<p>I am the founder and product owner. Claude Code wrote most of the code under my direction, and ChatGPT supported planning. My work is product, requirements, decisions, validation, testing and operation.</p>
+<div class="two"><div class="box"><h3>My work and decisions</h3><ul>
+  <li>Product idea, target market and scope, including the choice not to store clinical records</li>
+  <li>Business rules: pricing, plans, guarantee, cancellation, coupons and commissions</li>
+  <li>Written work orders with scope, acceptance criteria, safety limits and stop conditions</li>
+  <li>Approval rules: merge only with passing CI, reviewed infrastructure plans, no data deletion</li>
+  <li>Accounts and credentials for AWS, Stripe, MongoDB Atlas and the app stores</li>
+  <li>Review of results, priorities, legal texts and release timing</li>
+</ul></div><div class="box"><h3>Done by AI tools under my direction</h3><ul>
+  <li>Most of the application code, API and interface</li>
+  <li>Automated tests and fixes for failures</li>
+  <li>Terraform modules, CI workflows and deployment scripts</li>
+  <li>Code and security reviews, reported back to me</li>
+  <li>Technical documentation and first drafts of product and legal texts</li>
+  <li>Releases and post-deployment checks, within my rules</li>
+</ul></div></div>
+<p>My Agenda started on November 25, 2026 from the MyGym codebase. The multi-tenant base, authentication, encryption and first Terraform modules came from there.</p>
+</section>
+<section id="results">
+<h2>Verified Results</h2>
+<ul class="numbers">
+  <li><strong>2,756</strong>automated tests passing: 1,534 API, 1,150 web, 72 mobile and scripts</li>
+  <li><strong>125</strong>pull requests merged, including one automated dependency update</li>
+  <li><strong>136 of 144</strong>commits since the starting point credit Claude as co-author</li>
+</ul>
+<ul>
+  <li>Testing the full billing cycle in Stripe test mode showed that a paid first invoice did not unlock the clinic. The billing code now reads both Stripe invoice formats.</li>
+  <li>Each Stripe invoice can be used only once, so a repeated event cannot settle two monthly fees.</li>
+  <li>The deployment pipeline stops if a required setting would be lost.</li>
+  <li>Random test failures were traced to a clock conflict and fixed at the root, instead of being retried.</li>
+</ul>
+<p class="muted">Numbers come from each project's repository and test runs, as of December 8, 2026. I make no claims about customers, revenue or usage.</p>
+</section>
+<section id="status">
+<h2>Current Development Status</h2>
+<div class="two"><div class="box done"><h3>Completed</h3><ul>
+  <li>Web app, API and public site in production</li>
+  <li>Clinic subscriptions by card</li>
+  <li>Public read-only demo</li>
+  <li>Reminders, recurring billing and the monthly accountant package</li>
+  <li>Android and iOS builds</li>
+</ul></div><div class="box next"><h3>In progress, switched off or planned</h3><ul>
+  <li>Android app: prepared for closed testing, not publicly listed</li>
+  <li>iOS app: submitted to Apple for review, not publicly listed</li>
+  <li>Push notifications: planned</li>
+  <li>Patient card payments through Stripe Connect: implemented, switched off</li>
+  <li>English and French interface: translation files exist, switched off</li>
+</ul></div></div>
+</section>
+      </div>
+    </div>
+    <nav class="wrap pager" aria-label="Projects">
+      <a class="btn" href="mygym.html">Previous: MyGym</a>
+      <a class="btn" href="myhub.html">Next: MyHub</a>
+    </nav>
+  </main>
+  <footer>
+    <div class="wrap">Alan Sousa Silva, Ontario, Canada. Screenshots show fictitious data. Project facts as of December 8, 2026.</div>
+  </footer>
+</body>
+</html>
