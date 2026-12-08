@@ -1,6 +1,6 @@
 // Resume button: add the PDF to assets/ and write its file name here, e.g. 'resume.pdf'.
 // While it is empty, the button stays hidden.
-const RESUME_FILE = '';
+const RESUME_FILE = 'Alan_Sousa_Silva_Resume.pdf';
 
 const root = document.documentElement;
 root.classList.add('js');
