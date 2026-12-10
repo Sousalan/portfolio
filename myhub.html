@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
   <title>MyHub | Alan Sousa Silva</title>
-  <meta name="description" content="A private control centre for the revenue, costs, customers, marketing and alerts of my SaaS products.">
+  <meta name="description" content="A private operations hub with consolidated financial dashboards across my SaaS products and currencies, plus integrations, alerts and an audit log.">
   <meta name="theme-color" content="#0a0f1a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MyHub | Alan Sousa Silva">
-  <meta property="og:description" content="A private control centre for the revenue, costs, customers, marketing and alerts of my SaaS products.">
+  <meta property="og:description" content="A private operations hub with consolidated financial dashboards across my SaaS products and currencies, plus integrations, alerts and an audit log.">
   <meta property="og:url" content="https://sousalan.github.io/portfolio/myhub.html">
   <meta property="og:image" content="https://sousalan.github.io/portfolio/assets/img/social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -35,8 +35,8 @@
     <div class="wrap project-head">
       <a class="back" href="index.html#projects">All projects</a>
       <h1>MyHub</h1>
-      <p class="lead">A private control centre for the revenue, costs, customers, marketing and alerts of my SaaS products.</p>
-      <p class="status">In production, internal use only</p>
+      <p class="lead">A private operations hub with consolidated financial dashboards across my SaaS products and currencies, plus integrations, alerts and an audit log.</p>
+      <p class="status">In production (internal use only)</p>
     </div>
     <div class="wrap project">
       <nav class="toc" aria-label="On this page">
@@ -46,9 +46,10 @@
   <li><a href="#features">Key Features</a></li>
   <li><a href="#stack">Technical Stack</a></li>
   <li><a href="#architecture">System Architecture</a></li>
-  <li><a href="#screenshots">Real Product Screenshots</a></li>
+  <li><a href="#screenshots">Product Screenshots (demo data)</a></li>
   <li><a href="#integrations">External Integrations</a></li>
   <li><a href="#contribution">My Professional Contribution</a></li>
+  <li><a href="#solved">Problems I Solved</a></li>
   <li><a href="#results">Verified Results</a></li>
   <li><a href="#status">Current Development Status</a></li>
 </ul>
@@ -56,8 +57,8 @@
       <div>
 <section id="overview">
 <h2>Product Overview</h2>
-<p>MyHub is an internal web platform that monitors MyGym and My Agenda and is designed to accept new products. I am its only user, and it is not sold.</p>
-<p>It reads from the products and does not change anything in them. The interface is responsive, in English and Brazilian Portuguese.</p>
+<p>MyHub brings the finances of MyGym and My Agenda into one place: revenue, recurring revenue, costs and the result per product, kept separate per currency and converted at Bank of Canada rates. It collects data from the products, Stripe, AWS, MongoDB Atlas, Bank of Canada and Google Analytics 4, sends alerts and keeps an audit log. It is designed to accept new products.</p>
+<p>I am its only user, and it is not sold. It reads from the products and never changes anything in them. The interface is responsive, in English and Brazilian Portuguese.</p>
 </section>
 <section id="problem">
 <h2>Business Problem</h2>
@@ -66,11 +67,12 @@
 <section id="features">
 <h2>Key Features</h2>
 <ul>
-  <li><strong>Overview:</strong> net revenue and recurring revenue per currency, with conversion at Bank of Canada rates.</li>
+  <li><strong>Consolidated overview:</strong> net revenue and recurring revenue across products, per currency, with conversion at Bank of Canada rates.</li>
   <li><strong>Finance:</strong> automatic and manual costs, receipts, upcoming bills, result per product, and CSV and PDF export for the accountant.</li>
+  <li><strong>Integrations:</strong> MyGym, My Agenda, Stripe, AWS Cost Explorer and Billing, MongoDB Atlas, Bank of Canada and Google Analytics 4, collected on a schedule.</li>
+  <li><strong>Alerts and audit log:</strong> in-app notifications, email alarms and a tamper-evident record of actions.</li>
   <li><strong>Customers and subscriptions:</strong> one list across products.</li>
   <li><strong>Marketing:</strong> website visits, sign-ups and revenue by source, without personal data.</li>
-  <li><strong>Alerts and audit log:</strong> in-app notifications, email alarms and a tamper-evident record of actions.</li>
 </ul>
 </section>
 <section id="stack">
@@ -81,17 +83,17 @@
   <div><dt>Back end</dt><dd>NestJS 11, REST API, scheduled collectors</dd></div>
   <div><dt>Database</dt><dd>MongoDB Atlas, Mongoose 8</dd></div>
   <div><dt>Cloud</dt><dd>AWS: ECS Fargate Spot, CloudFront, Application Load Balancer, Route 53, ACM, ECR, Secrets Manager, CloudWatch, SNS</dd></div>
-  <div><dt>Delivery</dt><dd>Terraform, Docker, Turborepo, GitHub Actions with OIDC</dd></div>
+  <div><dt>Delivery</dt><dd>Terraform, Docker, Turborepo, GitHub Actions</dd></div>
   <div><dt>Quality</dt><dd>Node.js test runner, Supertest, ESLint</dd></div>
 </dl>
 </section>
 <section id="architecture">
 <h2>System Architecture</h2>
-<p>MyHub never connects to a product's database. Each product exposes a small connector and decides what it allows. Requests are signed with Ed25519 and protected against replay. Alarms run outside the application, so an alert still goes out if MyHub is down.</p>
-<figure class="diagram"><a href="assets/img/myhub-architecture.webp"><img src="assets/img/myhub-architecture.webp" width="2200" height="1532" alt="MyHub architecture: the owner's browser connects through CloudFront and a load balancer to a Next.js web container and a NestJS API container. The API reads from MyGym, My Agenda and external sources, stores data in MongoDB Atlas, and sends metrics to CloudWatch for email alerts." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
+<p>MyHub never connects to a product's database. Each product exposes a small read-only connector and decides what it shares. Alarms run outside the application, so an alert still goes out if MyHub is down.</p>
+<figure class="diagram"><a href="assets/img/myhub-architecture.webp"><img src="assets/img/myhub-architecture.webp" width="2200" height="1576" alt="MyHub architecture: the owner's browser connects through CloudFront and a load balancer to a Next.js web app and a NestJS API. The API reads from MyGym, My Agenda and external sources, stores data in MongoDB Atlas, and sends metrics to CloudWatch for email alerts." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
 </section>
 <section id="screenshots">
-<h2>Real Product Screenshots</h2>
+<h2>Product Screenshots (demo data)</h2>
 <p class="muted">Real screens captured in a local environment. All people, companies and amounts are fictitious.</p>
 <div class="gallery">
 <figure class="reveal"><a href="assets/img/myhub-overview.webp"><img src="assets/img/myhub-overview.webp" width="1600" height="944" alt="MyHub overview with cards for net revenue, recurring revenue, processed volume and subscriptions in three currencies" loading="lazy"></a><figcaption>Overview: revenue, subscriptions and volume, kept separate per currency (cropped).</figcaption></figure>
@@ -106,61 +108,60 @@
   <div><dt>MyGym and My Agenda</dt><dd>Metrics, customers, subscriptions and conversions, every 15 minutes.</dd></div>
   <div><dt>Stripe</dt><dd>Payment fees from two accounts, read only.</dd></div>
   <div><dt>AWS Cost Explorer and Billing</dt><dd>Real cost, separate from credits.</dd></div>
-  <div><dt>MongoDB Atlas</dt><dd>Billing and backup check.</dd></div>
+  <div><dt>MongoDB Atlas</dt><dd>Billing, and an automatic check of backup status.</dd></div>
   <div><dt>Bank of Canada</dt><dd>Exchange rates.</dd></div>
   <div><dt>Google Analytics 4</dt><dd>Visits to both product websites.</dd></div>
-  <div><dt>Instagram</dt><dd>Built and deployed, not connected yet.</dd></div>
+  <div><dt>Instagram</dt><dd>Built and deployed, not connected to an account yet.</dd></div>
   <div><dt>Meta Ads and Google Ads</dt><dd>Planned.</dd></div>
 </dl>
 </section>
 <section id="contribution">
 <h2>My Professional Contribution</h2>
-<p>I am the founder and product owner. Claude Code wrote most of the code under my direction, and ChatGPT supported planning. My work is product, requirements, decisions, validation, testing and operation.</p>
-<div class="two"><div class="box"><h3>My work and decisions</h3><ul>
+<p>Most of the code was written by AI tools under my direction (see <a href="index.html#ai">How I use AI</a>). These are the decisions and checks I own.</p>
+<div class="two"><div class="box"><h3>Product and business</h3><ul>
   <li>The problem, scope and priorities</li>
+  <li>Product rules: read-only access to the products, no invented values, money kept per currency</li>
+  <li>Privacy and cost limits</li>
   <li>Requirements for each batch of work, with limits and acceptance rules</li>
-  <li>Product decisions: read-only access, no invented values, privacy and cost limits</li>
+</ul></div><div class="box"><h3>Delivery and operations</h3><ul>
   <li>Rules for security, infrastructure changes and deployment</li>
-  <li>External accounts and credentials</li>
-  <li>Review of results, corrections and approval of sensitive changes</li>
-</ul></div><div class="box"><h3>Done by AI tools under my direction</h3><ul>
-  <li>Most of the application code</li>
-  <li>Automated tests</li>
-  <li>Technical designs and documentation</li>
-  <li>Terraform and CI/CD workflows</li>
-  <li>Integration code</li>
-  <li>Pull requests and deployments, within my rules</li>
+  <li>Ownership of the external accounts</li>
+  <li>Review of results and corrections</li>
+  <li>Approval of sensitive changes</li>
 </ul></div></div>
-<p>One example of my direction: a new feature needed write access to stored credentials. I rejected sharing that access with the other integrations and asked for a dedicated secret with its own permission.</p>
+<p>One example: a new feature needed write access to stored credentials. I rejected sharing that access with the other integrations and asked for a separate, narrowly scoped permission.</p>
+</section>
+<section id="solved">
+<h2>Problems I Solved</h2>
+<dl>
+  <div><dt>Totals in several currencies</dt><dd><strong>Problem:</strong> Revenue arrives in more than one currency, and adding it up directly gives wrong totals.<br><strong>Decision:</strong> Money is stored as whole cents per currency. Conversions use Bank of Canada rates and are shown separately, with the rate date.<br><strong>Validation:</strong> the overview screen keeps each currency separate.</dd></div>
+  <div><dt>Credits hiding real cost</dt><dd><strong>Problem:</strong> AWS credits made a product look cheaper than it is.<br><strong>Decision:</strong> AWS credits are shown apart from actual cost.</dd></div>
+  <div><dt>Missing data shown as zero</dt><dd><strong>Problem:</strong> A source that is not connected could look like a real zero.<br><strong>Decision:</strong> Unknown values appear as a dash, never as an invented number or a zero.<br><strong>Validation:</strong> the marketing screen shows a dash for sources that are not connected.</dd></div>
+  <div><dt>Alerts when MyHub itself is down</dt><dd><strong>Problem:</strong> Alerts that run inside the application would stop if the application failed.<br><strong>Decision:</strong> Alarms run outside the application and also cover stale data.</dd></div>
+</dl>
 </section>
 <section id="results">
 <h2>Verified Results</h2>
 <ul class="numbers">
-  <li><strong>310</strong>automated tests passing: 206 API, 37 connector, 34 web, 33 core</li>
-  <li><strong>59</strong>pull requests merged</li>
-  <li><strong>76 of 77</strong>non-merge commits credit Claude as co-author</li>
-</ul>
-<ul>
-  <li>Money is stored as whole cents per currency, and conversions are shown separately with the rate date.</li>
-  <li>AWS credits are separated from actual cost, so a discounted bill does not hide what a product costs.</li>
-  <li>Alarms cover failures and stale data, and work even when the application is down.</li>
-  <li>Database backups are checked automatically.</li>
+  <li><strong>310</strong> automated tests passing: 206 API, 37 connector, 34 web, 33 core</li>
+  <li><strong>59</strong> pull requests merged</li>
 </ul>
 <p class="muted">Numbers come from each project's repository and test runs, as of December 8, 2026. I make no claims about customers, revenue or usage.</p>
 </section>
 <section id="status">
 <h2>Current Development Status</h2>
-<div class="two"><div class="box done"><h3>Completed</h3><ul>
-  <li>Overview, finance, customers, products, marketing, alerts and audit log in production</li>
+<div class="two"><div class="box done"><h3>In production</h3><ul>
+  <li>Overview, finance, customers, products, marketing, alerts and audit log</li>
   <li>MyGym, My Agenda, Stripe, AWS, MongoDB Atlas, Bank of Canada and Google Analytics 4 connected</li>
   <li>Email alarms</li>
-</ul></div><div class="box next"><h3>In progress, switched off or planned</h3><ul>
-  <li>Instagram: built, not connected yet</li>
-  <li>Meta Ads and Google Ads: planned</li>
-  <li>Sales/CRM and Support modules: planned</li>
-  <li>App Store Connect and Google Play data: planned</li>
-  <li>Administrative actions in the products and team management: planned</li>
-  <li>Full database restore test: planned</li>
+  <li>Automatic check of database backup status</li>
+</ul></div><div class="box next"><h3>Not in production yet</h3><ul>
+  <li><strong>Built and tested (not published):</strong> Instagram integration, deployed but not connected to an account yet</li>
+  <li><strong>Planned:</strong> full database restore test (not done yet)</li>
+  <li><strong>Planned:</strong> Meta Ads and Google Ads</li>
+  <li><strong>Planned:</strong> Sales/CRM and Support modules</li>
+  <li><strong>Planned:</strong> App Store Connect and Google Play data</li>
+  <li><strong>Planned:</strong> administrative actions in the products and team management</li>
 </ul></div></div>
 </section>
       </div>

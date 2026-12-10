@@ -36,7 +36,7 @@
       <a class="back" href="index.html#projects">All projects</a>
       <h1>MyGym</h1>
       <p class="lead">Management software for gyms, martial arts academies and fitness studios.</p>
-      <p class="status">Web platform in production</p>
+      <p class="status">In production</p>
       <div class="actions"><a class="btn" href="https://usemygymapp.com">Visit usemygymapp.com</a></div>
     </div>
     <div class="wrap project">
@@ -47,9 +47,10 @@
   <li><a href="#features">Key Features</a></li>
   <li><a href="#stack">Technical Stack</a></li>
   <li><a href="#architecture">System Architecture</a></li>
-  <li><a href="#screenshots">Real Product Screenshots</a></li>
+  <li><a href="#screenshots">Product Screenshots (demo data)</a></li>
   <li><a href="#integrations">External Integrations</a></li>
   <li><a href="#contribution">My Professional Contribution</a></li>
+  <li><a href="#solved">Problems I Solved</a></li>
   <li><a href="#results">Verified Results</a></li>
   <li><a href="#status">Current Development Status</a></li>
 </ul>
@@ -89,11 +90,11 @@
 </section>
 <section id="architecture">
 <h2>System Architecture</h2>
-<p>Browsers and the mobile app reach the web app and the REST API over HTTPS. For academy data, the API checks the user's membership and limits each query to that academy. Stripe confirms payments through signed webhooks.</p>
-<figure class="diagram"><a href="assets/img/mygym-architecture.webp"><img src="assets/img/mygym-architecture.webp" width="2200" height="1257" alt="MyGym architecture: web browsers and the mobile app connect through CloudFront and a load balancer to a Next.js web app and a NestJS API on ECS Fargate. The API uses MongoDB Atlas, S3, SES and Stripe." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
+<p>Browsers and the mobile app reach the web app and the REST API over HTTPS. The API keeps each academy's data separate. Card details go straight to Stripe, and Stripe confirms payments back to the API.</p>
+<figure class="diagram"><a href="assets/img/mygym-architecture.webp"><img src="assets/img/mygym-architecture.webp" width="2200" height="1414" alt="MyGym architecture: web browsers, the mobile app and MyHub connect through CloudFront and a load balancer to a Next.js web app and a NestJS API on ECS Fargate. The API uses MongoDB Atlas, S3, SES, CloudWatch and Stripe." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
 </section>
 <section id="screenshots">
-<h2>Real Product Screenshots</h2>
+<h2>Product Screenshots (demo data)</h2>
 <p class="muted">Real screens captured in a local environment. All people, companies and amounts are fictitious.</p>
 <div class="gallery">
 <figure class="reveal"><a href="assets/img/mygym-dashboard.webp"><img src="assets/img/mygym-dashboard.webp" width="1600" height="1000" alt="MyGym owner dashboard with active students, overdue payments, monthly revenue, today's classes and a revenue chart" loading="lazy"></a><figcaption>Owner dashboard: active students, overdue payments, revenue and today's classes.</figcaption></figure>
@@ -108,59 +109,56 @@
   <div><dt>Stripe</dt><dd>Academy subscriptions, and student payments through Stripe Connect. Configured in live mode.</dd></div>
   <div><dt>Amazon SES</dt><dd>Transactional email.</dd></div>
   <div><dt>Google Analytics</dt><dd>Public website only, after consent.</dd></div>
-  <div><dt>MyHub</dt><dd>Signed, read-only connector to my internal operations hub.</dd></div>
+  <div><dt>MyHub</dt><dd>Read-only connector to my internal operations hub.</dd></div>
   <div><dt>Mercado Pago</dt><dd>Built for Brazil, switched off.</dd></div>
 </dl>
 </section>
 <section id="contribution">
 <h2>My Professional Contribution</h2>
-<p>I am the founder and product owner. Claude Code wrote most of the code under my direction, and ChatGPT supported planning. My work is product, requirements, decisions, validation, testing and operation.</p>
-<div class="two"><div class="box"><h3>My work and decisions</h3><ul>
-  <li>Product vision, target markets, pricing and business rules</li>
+<p>Most of the code was written by AI tools under my direction (see <a href="index.html#ai">How I use AI</a>). These are the decisions and checks I own.</p>
+<div class="two"><div class="box"><h3>Product and business</h3><ul>
+  <li>Product vision and target markets: academies in Canada and Brazil</li>
+  <li>Pricing, plans, coupons and the 14-day guarantee</li>
   <li>Requirements, priorities and acceptance criteria for each batch of work</li>
+  <li>Final decisions on legal and privacy texts</li>
+</ul></div><div class="box"><h3>Delivery and operations</h3><ul>
   <li>Decisions with cost or risk, such as the production database and the monthly budget</li>
   <li>Release rules: what may be merged, when to publish and when to wait</li>
-  <li>Accounts and credentials for AWS, Stripe, Apple and Google</li>
+  <li>Ownership of the AWS, Stripe, Apple and Google accounts</li>
   <li>Hands-on review of screens, reports and mobile behaviour</li>
-  <li>Final decisions on legal and privacy texts</li>
-</ul></div><div class="box"><h3>Done by AI tools under my direction</h3><ul>
-  <li>Most of the application code, tests and Terraform</li>
-  <li>Technical design proposals and comparison of options</li>
-  <li>Integration code and setup instructions</li>
-  <li>Bug investigation and fixes</li>
-  <li>Pull requests, deployments and post-release checks, within my rules</li>
-  <li>First drafts of legal and privacy texts</li>
 </ul></div></div>
+</section>
+<section id="solved">
+<h2>Problems I Solved</h2>
+<dl>
+  <div><dt>Keeping each academy's data separate</dt><dd><strong>Problem:</strong> Many academies share one installation, and one academy must never see another's data.<br><strong>Decision:</strong> Every academy query is limited to that academy, and unsafe queries are rejected.<br><strong>Validation:</strong> automated isolation tests.</dd></div>
+  <div><dt>Duplicate and stuck payments</dt><dd><strong>Problem:</strong> Payment events can arrive more than once, and some charges get stuck.<br><strong>Decision:</strong> Each payment event is recorded once, and a scheduled job reconciles stuck charges.</dd></div>
+  <div><dt>Scheduled jobs on more than one server</dt><dd><strong>Problem:</strong> With more than one server, a scheduled job such as billing could run twice.<br><strong>Decision:</strong> Only one server runs each scheduled job at a time.</dd></div>
+  <div><dt>Failed releases</dt><dd><strong>Problem:</strong> A new version that fails to start could take the service down.<br><strong>Decision:</strong> New versions that fail to start are rolled back automatically.</dd></div>
+</dl>
 </section>
 <section id="results">
 <h2>Verified Results</h2>
 <ul class="numbers">
-  <li><strong>1,754</strong>API end-to-end tests passed on December 7, 2026 (272 skipped)</li>
-  <li><strong>355</strong>pull requests merged</li>
-  <li><strong>487 of 493</strong>non-merge commits credit Claude as co-author</li>
-</ul>
-<ul>
-  <li>Organization-scoped queries, a guard that rejects unsafe queries, and isolation tests keep each academy's data separate.</li>
-  <li>Each payment event is recorded once, and a scheduled job reconciles charges that get stuck.</li>
-  <li>A shared lock stops scheduled jobs from running twice when there is more than one server.</li>
-  <li>New versions that fail to start are rolled back automatically.</li>
+  <li><strong>1,754</strong> API end-to-end tests passed on December 7, 2026 (272 skipped)</li>
+  <li><strong>355</strong> pull requests merged</li>
 </ul>
 <p class="muted">Numbers come from each project's repository and test runs, as of December 8, 2026. I make no claims about customers, revenue or usage.</p>
 </section>
 <section id="status">
 <h2>Current Development Status</h2>
-<div class="two"><div class="box done"><h3>Completed</h3><ul>
-  <li>Website, web app and API in production on AWS</li>
+<div class="two"><div class="box done"><h3>In production</h3><ul>
+  <li>Website, web app and API on AWS</li>
   <li>Online academy sign-up with plans, coupons and a 14-day guarantee, open by direct link</li>
-  <li>Stripe configured in live mode</li>
-  <li>Read-only connector in use by MyHub</li>
-</ul></div><div class="box next"><h3>In progress, switched off or planned</h3><ul>
-  <li>iOS app: under Apple review, not yet published</li>
-  <li>Android app: in testing for Google Play, not yet published</li>
-  <li>Promotion of sign-up on the website: not started</li>
-  <li>Push notifications: planned</li>
-  <li>Mercado Pago payments: built, switched off</li>
-  <li>Ireland (EUR): planned, behind a feature flag</li>
+  <li>Stripe in live mode</li>
+  <li>Read-only connector used by MyHub</li>
+</ul></div><div class="box next"><h3>Not in production yet</h3><ul>
+  <li><strong>In review:</strong> iOS app, under Apple review</li>
+  <li><strong>Built and tested (not published):</strong> Android app, in testing for Google Play</li>
+  <li><strong>Built and tested (not published):</strong> Mercado Pago payments, switched off</li>
+  <li><strong>Planned:</strong> promotion of sign-up on the website</li>
+  <li><strong>Planned:</strong> push notifications</li>
+  <li><strong>Planned:</strong> Ireland (EUR), behind a feature flag</li>
 </ul></div></div>
 </section>
       </div>
