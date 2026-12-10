@@ -36,7 +36,7 @@
       <a class="back" href="index.html#projects">All projects</a>
       <h1>My Agenda</h1>
       <p class="lead">Scheduling, billing and practice management for clinics and independent professionals in Brazil.</p>
-      <p class="status">Web platform in production</p>
+      <p class="status">In production</p>
       <div class="actions"><a class="btn" href="https://usemyagendaapp.com">Visit usemyagendaapp.com</a></div>
     </div>
     <div class="wrap project">
@@ -47,9 +47,10 @@
   <li><a href="#features">Key Features</a></li>
   <li><a href="#stack">Technical Stack</a></li>
   <li><a href="#architecture">System Architecture</a></li>
-  <li><a href="#screenshots">Real Product Screenshots</a></li>
+  <li><a href="#screenshots">Product Screenshots (demo data)</a></li>
   <li><a href="#integrations">External Integrations</a></li>
   <li><a href="#contribution">My Professional Contribution</a></li>
+  <li><a href="#solved">Problems I Solved</a></li>
   <li><a href="#results">Verified Results</a></li>
   <li><a href="#status">Current Development Status</a></li>
 </ul>
@@ -83,19 +84,19 @@
   <div><dt>Front end</dt><dd>Next.js 15, React 19, Tailwind CSS, Radix UI, TanStack Query, Zustand, React Hook Form, Zod, next-intl</dd></div>
   <div><dt>Back end</dt><dd>NestJS 11, REST API, Passport/JWT, scheduled jobs</dd></div>
   <div><dt>Database</dt><dd>MongoDB Atlas, Mongoose 8</dd></div>
-  <div><dt>Mobile</dt><dd>Capacitor 8 for Android and iOS, Codemagic</dd></div>
+  <div><dt>Mobile</dt><dd>Capacitor 8 for Android and iOS, Codemagic. The iOS app is on the App Store in Brazil; the Android app is in closed testing.</dd></div>
   <div><dt>Cloud</dt><dd>AWS: ECS Fargate, CloudFront, Application Load Balancer, Route 53, ACM, S3, SES, ECR, Secrets Manager, CloudWatch</dd></div>
-  <div><dt>Delivery</dt><dd>Terraform, Docker, Turborepo, GitHub Actions with short-lived OIDC credentials</dd></div>
+  <div><dt>Delivery</dt><dd>Terraform, Docker, Turborepo, GitHub Actions</dd></div>
   <div><dt>Quality</dt><dd>Jest, Supertest, Testing Library, secret scanning, dependency audit</dd></div>
 </dl>
 </section>
 <section id="architecture">
 <h2>System Architecture</h2>
-<p>The web app and the mobile shell use the same REST API, which checks the session, role and clinic before reading or writing data. Card details go directly to Stripe and never pass through the My Agenda servers.</p>
-<figure class="diagram"><a href="assets/img/my-agenda-architecture.webp"><img src="assets/img/my-agenda-architecture.webp" width="2200" height="1308" alt="My Agenda architecture: browsers and the mobile app connect through CloudFront and a load balancer to a Next.js web app and a NestJS API on ECS Fargate. The API uses MongoDB Atlas, S3, SES and Stripe Billing." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
+<p>The web app and the mobile shell use the same REST API, which checks who the user is and which clinic they belong to before reading or writing data. Card details go directly to Stripe and never pass through the My Agenda servers.</p>
+<figure class="diagram"><a href="assets/img/my-agenda-architecture.webp"><img src="assets/img/my-agenda-architecture.webp" width="2200" height="1474" alt="My Agenda architecture: browsers, the mobile app and MyHub connect through CloudFront and a load balancer to a Next.js web app and a NestJS API on ECS Fargate. The API uses MongoDB Atlas, S3, SES, CloudWatch and Stripe Billing. GitHub Actions deploys new images." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
 </section>
 <section id="screenshots">
-<h2>Real Product Screenshots</h2>
+<h2>Product Screenshots (demo data)</h2>
 <p class="muted">Real screens captured in a local environment. All people, companies and amounts are fictitious. On the demo screens, the demo banner, watermark and disabled-button styling were hidden, along with developer-tool buttons.</p>
 <div class="gallery">
 <figure class="reveal"><a href="assets/img/my-agenda-dashboard.webp"><img src="assets/img/my-agenda-dashboard.webp" width="1600" height="722" alt="My Agenda clinic dashboard with the week selector and three sessions for the day" loading="lazy"></a><figcaption>Clinic dashboard: the day's sessions (cropped). UI in Portuguese (Brazilian market).</figcaption></figure>
@@ -110,60 +111,57 @@
   <div><dt>Stripe Billing</dt><dd>Clinic subscriptions by card. Enabled in production.</dd></div>
   <div><dt>Amazon SES</dt><dd>Transactional email.</dd></div>
   <div><dt>Google Analytics 4</dt><dd>Public website only, opt-in.</dd></div>
-  <div><dt>MyHub</dt><dd>Signed, read-only connector. No patient data is exposed.</dd></div>
-  <div><dt>Stripe Connect</dt><dd>Patient payments to clinics: implemented, switched off.</dd></div>
+  <div><dt>MyHub</dt><dd>Read-only connector. No patient data is exposed.</dd></div>
+  <div><dt>Stripe Connect</dt><dd>Patient payments to clinics: built, switched off.</dd></div>
   <div><dt>Mercado Pago</dt><dd>Adapter behind a feature flag.</dd></div>
 </dl>
 </section>
 <section id="contribution">
 <h2>My Professional Contribution</h2>
-<p>I am the founder and product owner. Claude Code wrote most of the code under my direction, and ChatGPT supported planning. My work is product, requirements, decisions, validation, testing and operation.</p>
-<div class="two"><div class="box"><h3>My work and decisions</h3><ul>
+<p>Most of the code was written by AI tools under my direction (see <a href="index.html#ai">How I use AI</a>). These are the decisions and checks I own.</p>
+<div class="two"><div class="box"><h3>Product and business</h3><ul>
   <li>Product idea, target market and scope, including the choice not to store clinical records</li>
   <li>Business rules: pricing, plans, guarantee, cancellation, coupons and commissions</li>
+  <li>Review of legal and privacy texts</li>
+  <li>Priorities and release timing</li>
+</ul></div><div class="box"><h3>Delivery and operations</h3><ul>
   <li>Written work orders with scope, acceptance criteria, safety limits and stop conditions</li>
   <li>Approval rules: merge only with passing CI, reviewed infrastructure plans, no data deletion</li>
-  <li>Accounts and credentials for AWS, Stripe, MongoDB Atlas and the app stores</li>
-  <li>Review of results, priorities, legal texts and release timing</li>
-</ul></div><div class="box"><h3>Done by AI tools under my direction</h3><ul>
-  <li>Most of the application code, API and interface</li>
-  <li>Automated tests and fixes for failures</li>
-  <li>Terraform modules, CI workflows and deployment scripts</li>
-  <li>Code and security reviews, reported back to me</li>
-  <li>Technical documentation and first drafts of product and legal texts</li>
-  <li>Releases and post-deployment checks, within my rules</li>
+  <li>Ownership of the AWS, Stripe, MongoDB Atlas and app store accounts</li>
+  <li>Review of results before release</li>
 </ul></div></div>
 <p>My Agenda started on November 25, 2026 from the MyGym codebase. The multi-tenant base, authentication, encryption and first Terraform modules came from there.</p>
+</section>
+<section id="solved">
+<h2>Problems I Solved</h2>
+<dl>
+  <div><dt>First invoice did not unlock the clinic</dt><dd><strong>Problem:</strong> A clinic that paid its first invoice was not unlocked.<br><strong>Decision:</strong> The billing code now reads both Stripe invoice formats.<br><strong>Validation:</strong> the problem was found by testing the full billing cycle in Stripe test mode.</dd></div>
+  <div><dt>Repeated billing events</dt><dd><strong>Problem:</strong> Stripe can send the same invoice event more than once.<br><strong>Decision:</strong> Each Stripe invoice can be used only once, so a repeated event cannot settle two monthly fees.</dd></div>
+  <div><dt>Lost settings during deployment</dt><dd><strong>Problem:</strong> A deployment could drop a required setting.<br><strong>Decision:</strong> The deployment pipeline stops if a required setting would be lost.</dd></div>
+  <div><dt>Random test failures</dt><dd><strong>Problem:</strong> Some automated tests failed at random.<br><strong>Decision:</strong> The cause, a clock conflict, was fixed at the root instead of retrying the tests.</dd></div>
+</dl>
 </section>
 <section id="results">
 <h2>Verified Results</h2>
 <ul class="numbers">
-  <li><strong>2,756</strong>automated tests passing: 1,534 API, 1,150 web, 72 mobile and scripts</li>
-  <li><strong>125</strong>pull requests merged, including one automated dependency update</li>
-  <li><strong>136 of 144</strong>commits since the starting point credit Claude as co-author</li>
-</ul>
-<ul>
-  <li>Testing the full billing cycle in Stripe test mode showed that a paid first invoice did not unlock the clinic. The billing code now reads both Stripe invoice formats.</li>
-  <li>Each Stripe invoice can be used only once, so a repeated event cannot settle two monthly fees.</li>
-  <li>The deployment pipeline stops if a required setting would be lost.</li>
-  <li>Random test failures were traced to a clock conflict and fixed at the root, instead of being retried.</li>
+  <li><strong>2,756</strong> automated tests passing across API, web, mobile and scripts (1,534 API, 1,150 web, 72 mobile and scripts)</li>
+  <li><strong>125</strong> pull requests merged, including one automated dependency update</li>
 </ul>
 <p class="muted">Numbers come from each project's repository and test runs, as of December 8, 2026. I make no claims about customers, revenue or usage.</p>
 </section>
 <section id="status">
 <h2>Current Development Status</h2>
-<div class="two"><div class="box done"><h3>Completed</h3><ul>
-  <li>Web app, API and public site in production</li>
+<div class="two"><div class="box done"><h3>In production</h3><ul>
+  <li>Web app, API and public site</li>
   <li>Clinic subscriptions by card</li>
   <li>Public read-only demo</li>
   <li>Reminders, recurring billing and the monthly accountant package</li>
-  <li>Android and iOS builds</li>
-</ul></div><div class="box next"><h3>In progress, switched off or planned</h3><ul>
-  <li>Android app: prepared for closed testing, not publicly listed</li>
-  <li>iOS app: submitted to Apple for review, not publicly listed</li>
-  <li>Push notifications: planned</li>
-  <li>Patient card payments through Stripe Connect: implemented, switched off</li>
-  <li>English and French interface: translation files exist, switched off</li>
+  <li>iOS app: In production (App Store, Brazil)</li>
+</ul></div><div class="box next"><h3>Not in production yet</h3><ul>
+  <li><strong>In review:</strong> Android app, in closed testing on Google Play, not public yet</li>
+  <li><strong>Built (not published):</strong> patient card payments through Stripe Connect, switched off</li>
+  <li><strong>Planned:</strong> English and French interface (translation files exist, switched off)</li>
+  <li><strong>Planned:</strong> push notifications</li>
 </ul></div></div>
 </section>
       </div>
