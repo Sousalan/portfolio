@@ -57,7 +57,7 @@
       <div>
 <section id="overview">
 <h2>Product Overview</h2>
-<p>MyHub brings the finances of MyGym and My Agenda into one place: revenue, recurring revenue, costs and the result per product, kept separate per currency and converted at Bank of Canada rates. It collects data from the products, Stripe, AWS, MongoDB Atlas, Bank of Canada and Google Analytics 4, sends alerts and keeps an audit log. It is designed to accept new products.</p>
+<p>MyHub brings the finances of MyGym and My Agenda into one place: revenue, recurring revenue, costs and the result per product, kept separate per currency and converted at Bank of Canada rates. It collects data from the products, Stripe, AWS, MongoDB Atlas, Bank of Canada, Google Analytics 4 and Instagram, sends alerts and keeps an audit log. It is designed to accept new products.</p>
 <p>I am its only user, and it is not sold. It reads from the products and never changes anything in them. The interface is responsive, in English and Brazilian Portuguese.</p>
 </section>
 <section id="problem">
@@ -69,10 +69,11 @@
 <ul>
   <li><strong>Consolidated overview:</strong> net revenue and recurring revenue across products, per currency, with conversion at Bank of Canada rates.</li>
   <li><strong>Finance:</strong> automatic and manual costs, receipts, upcoming bills, result per product, and CSV and PDF export for the accountant.</li>
-  <li><strong>Integrations:</strong> MyGym, My Agenda, Stripe, AWS Cost Explorer and Billing, MongoDB Atlas, Bank of Canada and Google Analytics 4, collected on a schedule.</li>
-  <li><strong>Alerts and audit log:</strong> in-app notifications, email alarms and a tamper-evident record of actions.</li>
+  <li><strong>Integrations:</strong> MyGym, My Agenda, Stripe, AWS Cost Explorer and Billing, MongoDB Atlas, Bank of Canada, Google Analytics 4 and Instagram, collected on a schedule.</li>
+  <li><strong>Charts:</strong> one shared chart standard for overview, subscriptions, finance, marketing and Instagram: headline numbers with the change from the previous period, trend lines, bars, rankings and a collapsible table with the details.</li>
+  <li><strong>Alerts and audit log:</strong> in-app notifications, automatic email alerts when MyHub is down or a data source stops updating, and a tamper-evident record of actions.</li>
   <li><strong>Customers and subscriptions:</strong> one list across products.</li>
-  <li><strong>Marketing:</strong> website visits, sign-ups and revenue by source, without personal data.</li>
+  <li><strong>Marketing:</strong> website visits, sign-ups and revenue by source, plus followers, views and top posts on Instagram, without personal data.</li>
 </ul>
 </section>
 <section id="stack">
@@ -81,7 +82,7 @@
   <div><dt>Language</dt><dd>TypeScript 5.9, Node.js 22</dd></div>
   <div><dt>Front end</dt><dd>Next.js 15, React 19, Tailwind CSS, Radix UI, Recharts, next-intl</dd></div>
   <div><dt>Back end</dt><dd>NestJS 11, REST API, scheduled collectors</dd></div>
-  <div><dt>Database</dt><dd>MongoDB Atlas, Mongoose 8</dd></div>
+  <div><dt>Database</dt><dd>MongoDB Atlas, Mongoose 9</dd></div>
   <div><dt>Cloud</dt><dd>AWS: ECS Fargate Spot, CloudFront, Application Load Balancer, Route 53, ACM, ECR, Secrets Manager, CloudWatch, SNS</dd></div>
   <div><dt>Delivery</dt><dd>Terraform, Docker, Turborepo, GitHub Actions</dd></div>
   <div><dt>Quality</dt><dd>Node.js test runner, Supertest, ESLint</dd></div>
@@ -89,17 +90,21 @@
 </section>
 <section id="architecture">
 <h2>System Architecture</h2>
-<p>MyHub never connects to a product's database. Each product exposes a small read-only connector and decides what it shares. Alarms run outside the application, so an alert still goes out if MyHub is down.</p>
-<figure class="diagram"><a href="assets/img/myhub-architecture.webp"><img src="assets/img/myhub-architecture.webp" width="2200" height="1576" alt="MyHub architecture: the owner's browser connects through CloudFront and a load balancer to a Next.js web app and a NestJS API. The API reads from MyGym, My Agenda and external sources, stores data in MongoDB Atlas, and sends metrics to CloudWatch for email alerts." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
+<p>MyHub never connects to a product's database. Each product exposes a small read-only connector and decides what it shares. Alarms run outside the application, so an alert still goes out if MyHub is down. Recent hardening reduced the permissions of the web app and limited outbound network access.</p>
+<figure class="diagram"><a href="assets/img/myhub-architecture.webp"><img src="assets/img/myhub-architecture.webp" width="2200" height="1949" alt="MyHub architecture: the owner's browser connects through CloudFront and a load balancer to a Next.js web app and a NestJS API. The API reads from MyGym, My Agenda and external sources, stores data in MongoDB Atlas, and sends metrics to CloudWatch for email alerts." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
 </section>
 <section id="screenshots">
 <h2>Product Screenshots (demo data)</h2>
 <p class="muted">Real screens captured in a local environment. All people, companies and amounts are fictitious.</p>
 <div class="gallery">
-<figure class="reveal"><a href="assets/img/myhub-overview.webp"><img src="assets/img/myhub-overview.webp" width="1600" height="944" alt="MyHub overview with cards for net revenue, recurring revenue, processed volume and subscriptions in three currencies" loading="lazy"></a><figcaption>Overview: revenue, subscriptions and volume, kept separate per currency (cropped).</figcaption></figure>
-<figure class="reveal"><a href="assets/img/myhub-finance.webp"><img src="assets/img/myhub-finance.webp" width="1600" height="1000" alt="MyHub finance summary with two products and a list of upcoming bills" loading="lazy"></a><figcaption>Finance: money in, money out and what is left per product, plus upcoming bills.</figcaption></figure>
-<figure class="reveal"><a href="assets/img/myhub-marketing.webp"><img src="assets/img/myhub-marketing.webp" width="1600" height="1025" alt="MyHub marketing overview with visits and sign-ups, and dashes where a source is not connected" loading="lazy"></a><figcaption>Marketing: unknown values appear as a dash, never as an invented number or a zero (cropped).</figcaption></figure>
-<figure class="reveal phone"><a href="assets/img/myhub-subscriptions.webp"><img src="assets/img/myhub-subscriptions.webp" width="780" height="1688" alt="MyHub subscriptions by product on a phone-sized screen" loading="lazy"></a><figcaption>Subscriptions in a phone-sized browser (cropped).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/myhub-charts.webp"><img src="assets/img/myhub-charts.webp" width="1600" height="951" alt="MyHub overview charts: net revenue and recurring revenue per month, active subscriptions per day, and new and cancelled subscriptions, for two demo products" loading="lazy"></a><figcaption>Overview charts: revenue, recurring revenue and subscriptions by product (cropped).</figcaption></figure>
+<figure class="reveal phone"><a href="assets/img/myhub-charts-phone.webp"><img src="assets/img/myhub-charts-phone.webp" width="780" height="1600" alt="MyHub line charts for net revenue and recurring revenue per month on a phone-sized screen" loading="lazy"></a><figcaption>The same charts in a phone-sized browser (cropped).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/myhub-overview.webp"><img src="assets/img/myhub-overview.webp" width="1600" height="920" alt="MyHub overview with cards for net revenue, recurring revenue, processed volume and customers in two currencies" loading="lazy"></a><figcaption>Overview: revenue, subscriptions and volume, kept separate per currency (cropped).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/myhub-finance.webp"><img src="assets/img/myhub-finance.webp" width="1600" height="1138" alt="MyHub finance summary with a bar chart of revenue, costs and result per month, a ranking of costs by category and the result of two demo products" loading="lazy"></a><figcaption>Finance: revenue, costs and result per month, costs by category and what is left per product (cropped).</figcaption></figure>
+<figure class="reveal phone"><a href="assets/img/myhub-finance-phone.webp"><img src="assets/img/myhub-finance-phone.webp" width="780" height="2020" alt="MyHub finance summary and monthly bar chart on a phone-sized screen" loading="lazy"></a><figcaption>Finance in a phone-sized browser (cropped).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/myhub-instagram.webp"><img src="assets/img/myhub-instagram.webp" width="1600" height="1667" alt="MyHub Instagram screen with followers, views and reach for two demo accounts, a follower line chart, views per day and a ranking of the top five posts" loading="lazy"></a><figcaption>Instagram: followers, views per day and the five most viewed posts (cropped).</figcaption></figure>
+<figure class="reveal phone"><a href="assets/img/myhub-instagram-phone.webp"><img src="assets/img/myhub-instagram-phone.webp" width="780" height="2180" alt="MyHub Instagram numbers and follower chart on a phone-sized screen" loading="lazy"></a><figcaption>Instagram in a phone-sized browser (cropped).</figcaption></figure>
+<figure class="reveal"><a href="assets/img/myhub-marketing.webp"><img src="assets/img/myhub-marketing.webp" width="1600" height="1189" alt="MyHub marketing overview with website visits, sign-ups and a chart of sessions per day, and a dash for leads" loading="lazy"></a><figcaption>Marketing: website visits from Google Analytics 4. Unknown values appear as a dash, never as an invented number or a zero (cropped).</figcaption></figure>
 </div>
 </section>
 <section id="integrations">
@@ -111,7 +116,7 @@
   <div><dt>MongoDB Atlas</dt><dd>Billing, and an automatic check of backup status.</dd></div>
   <div><dt>Bank of Canada</dt><dd>Exchange rates.</dd></div>
   <div><dt>Google Analytics 4</dt><dd>Visits to both product websites.</dd></div>
-  <div><dt>Instagram</dt><dd>Built and deployed, not connected to an account yet.</dd></div>
+  <div><dt>Instagram</dt><dd>Followers, views, reach and post metrics for both product accounts. Read only: the code refuses messages, comments and publishing, and a test covers it.</dd></div>
   <div><dt>Meta Ads and Google Ads</dt><dd>Planned.</dd></div>
 </dl>
 </section>
@@ -136,27 +141,29 @@
 <dl>
   <div><dt>Totals in several currencies</dt><dd><strong>Problem:</strong> Revenue arrives in more than one currency, and adding it up directly gives wrong totals.<br><strong>Decision:</strong> Money is stored as whole cents per currency. Conversions use Bank of Canada rates and are shown separately, with the rate date.<br><strong>Validation:</strong> the overview screen keeps each currency separate.</dd></div>
   <div><dt>Credits hiding real cost</dt><dd><strong>Problem:</strong> AWS credits made a product look cheaper than it is.<br><strong>Decision:</strong> AWS credits are shown apart from actual cost.</dd></div>
-  <div><dt>Missing data shown as zero</dt><dd><strong>Problem:</strong> A source that is not connected could look like a real zero.<br><strong>Decision:</strong> Unknown values appear as a dash, never as an invented number or a zero.<br><strong>Validation:</strong> the marketing screen shows a dash for sources that are not connected.</dd></div>
-  <div><dt>Alerts when MyHub itself is down</dt><dd><strong>Problem:</strong> Alerts that run inside the application would stop if the application failed.<br><strong>Decision:</strong> Alarms run outside the application and also cover stale data.</dd></div>
+  <div><dt>Missing data shown as zero</dt><dd><strong>Problem:</strong> A source that is not connected could look like a real zero.<br><strong>Decision:</strong> Unknown values appear as a dash, never as an invented number or a zero.<br><strong>Validation:</strong> the marketing screen shows a dash for a value no source has reported.</dd></div>
+  <div><dt>Alerts when MyHub itself is down</dt><dd><strong>Problem:</strong> Alerts that run inside the application would stop if the application failed.<br><strong>Decision:</strong> Alarms run outside the application and also cover stale data. They are sent by email.</dd></div>
+  <div><dt>An Instagram permission broader than needed</dt><dd><strong>Problem:</strong> The access Instagram grants for reading metrics also allows messages, which MyHub does not need.<br><strong>Decision:</strong> The code only lets read requests for profile, post and metric data leave MyHub.<br><strong>Validation:</strong> an automated test confirms that messages, comments and publishing are refused.</dd></div>
+  <div><dt>Security flaw in the database driver</dt><dd><strong>Problem:</strong> A security advisory affected the MongoDB driver MyHub used.<br><strong>Decision:</strong> MyHub moved to a new major version of its database library, Mongoose 9, which includes the corrected driver.<br><strong>Validation:</strong> the dependency audit reported no known vulnerabilities after the update, and the health check and login worked in production.</dd></div>
 </dl>
 </section>
 <section id="results">
 <h2>Verified Results</h2>
 <ul class="numbers">
-  <li><strong>310</strong> automated tests passing across API, connector, web and core (206 API, 37 connector, 34 web, 33 core)</li>
-  <li><strong>59</strong> pull requests merged</li>
+  <li><strong>341</strong> automated tests passing (227 API, 40 web, 37 connector, 33 core, 4 alert email)</li>
+  <li><strong>77</strong> pull requests merged</li>
 </ul>
-<p class="muted">Numbers come from each project's repository and test runs, as of December 8, 2026. I make no claims about customers, revenue or usage.</p>
+<p class="muted">Numbers come from the MyHub repository and its automated test run, as of December 11, 2026. I make no claims about customers, revenue or usage.</p>
 </section>
 <section id="status">
 <h2>Current Development Status</h2>
 <div class="two"><div class="box done"><h3>In production</h3><ul>
   <li>Overview, finance, customers, products, marketing, alerts and audit log</li>
-  <li>MyGym, My Agenda, Stripe, AWS, MongoDB Atlas, Bank of Canada and Google Analytics 4 connected</li>
-  <li>Email alarms</li>
+  <li>MyGym, My Agenda, Stripe, AWS, MongoDB Atlas, Bank of Canada, Google Analytics 4 and Instagram connected</li>
+  <li>Charts for overview, subscriptions, finance, marketing and Instagram</li>
+  <li>Automatic email alerts</li>
   <li>Automatic check of database backup status</li>
 </ul></div><div class="box next"><h3>Not in production yet</h3><ul>
-  <li><strong>Built (not published):</strong> Instagram integration, deployed but not connected to an account yet</li>
   <li><strong>Planned:</strong> full database restore test (not done yet)</li>
   <li><strong>Planned:</strong> Meta Ads and Google Ads</li>
   <li><strong>Planned:</strong> Sales/CRM and Support modules</li>
@@ -172,7 +179,7 @@
     </nav>
   </main>
   <footer>
-    <div class="wrap">Alan Sousa Silva, Ontario, Canada. Screenshots show fictitious data. Project facts as of December 8, 2026.</div>
+    <div class="wrap">Alan Sousa Silva, Ontario, Canada. Screenshots show fictitious data. Project facts as of December 11, 2026.</div>
   </footer>
 </body>
 </html>
