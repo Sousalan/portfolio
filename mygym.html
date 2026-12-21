@@ -73,6 +73,7 @@
   <li><strong>Student area:</strong> membership, payments, class check-in, bookings, waitlist, store and videos.</li>
   <li><strong>Platform administration:</strong> academies, contracts, coupons, legal document versions and account deletion requests.</li>
   <li><strong>Automations:</strong> charges, reminders, overdue marking, card autopay and payment reconciliation.</li>
+  <li><strong>Student retention:</strong> an at-risk student radar and win-back offers for overdue or cancelled students, where the owner chooses a discount, bonus classes or both.</li>
 </ul>
 </section>
 <section id="stack">
@@ -109,7 +110,7 @@
   <div><dt>Stripe</dt><dd>Academy subscriptions, and student payments through Stripe Connect. Configured in live mode.</dd></div>
   <div><dt>Amazon SES</dt><dd>Transactional email.</dd></div>
   <div><dt>Google Analytics</dt><dd>Public website only, after consent.</dd></div>
-  <div><dt>MyHub</dt><dd>Read-only connector to my internal operations hub.</dd></div>
+  <div><dt>MyHub</dt><dd>Connector to my internal operations hub: it shares data and accepts a few admin actions (suspend, reactivate and courtesy access).</dd></div>
   <div><dt>Mercado Pago</dt><dd>Built for Brazil, switched off.</dd></div>
 </dl>
 </section>
@@ -151,7 +152,8 @@
   <li>Website, web app and API on AWS</li>
   <li>Online academy sign-up with plans, coupons and a 14-day guarantee, open by direct link</li>
   <li>Stripe in live mode</li>
-  <li>Read-only connector used by MyHub</li>
+  <li>Connector used by MyHub, including suspend, reactivate and courtesy actions</li>
+  <li>Student retention tools (at-risk radar and win-back offers)</li>
   <li>iOS and Android apps: In production (App Store and Google Play, Brazil and Canada)</li>
 </ul></div><div class="box next"><h3>Not in production yet</h3><ul>
   <li><strong>Built (not published):</strong> Mercado Pago payments, switched off</li>
