@@ -112,7 +112,7 @@
   <div><dt>Stripe Billing</dt><dd>Clinic subscriptions by card. Enabled in production.</dd></div>
   <div><dt>Amazon SES</dt><dd>Transactional email.</dd></div>
   <div><dt>Google Analytics 4</dt><dd>Public website only, opt-in.</dd></div>
-  <div><dt>MyHub</dt><dd>Same connector as MyGym. Write actions are turned on per product behind safeguards and are not enabled for My Agenda yet. No patient data is exposed.</dd></div>
+  <div><dt>MyHub</dt><dd>Connector to my internal operations hub: it shares data and accepts a few admin actions (suspend, reactivate and courtesy access), behind safeguards. No patient data is exposed.</dd></div>
   <div><dt>Stripe Connect</dt><dd>Patient payments to clinics: built, switched off.</dd></div>
   <div><dt>Mercado Pago</dt><dd>Adapter behind a feature flag.</dd></div>
 </dl>
@@ -158,6 +158,7 @@
   <li>Public read-only demo</li>
   <li>Reminders, recurring billing and the monthly accountant package</li>
   <li>Patient continuity area (Continuidade)</li>
+  <li>Connector used by MyHub, including suspend, reactivate and courtesy actions</li>
   <li>iOS app: In production (App Store, Brazil)</li>
 </ul></div><div class="box next"><h3>Not in production yet</h3><ul>
   <li><strong>In review:</strong> Android app, closed testing finished and submitted for production on Google Play</li>
