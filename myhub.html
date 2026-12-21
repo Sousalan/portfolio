@@ -58,7 +58,7 @@
 <section id="overview">
 <h2>Product Overview</h2>
 <p>MyHub brings the finances of MyGym and My Agenda into one place: revenue, recurring revenue, costs and the result per product, kept separate per currency and converted at Bank of Canada rates. It collects data from the products, Stripe, AWS, MongoDB Atlas, Bank of Canada, Google Analytics 4 and Instagram, sends alerts and keeps an audit log. It is designed to accept new products.</p>
-<p>I am its only user, and it is not sold. It reads from the products and never changes anything in them. The interface is responsive, in English and Brazilian Portuguese.</p>
+<p>I am its only user, and it is not sold. It mostly reads from the products; a small set of admin actions (suspend, reactivate and courtesy access) runs through each product's connector, and each product keeps its own admin area as backup access. The interface is responsive, in English and Brazilian Portuguese.</p>
 </section>
 <section id="problem">
 <h2>Business Problem</h2>
@@ -73,6 +73,7 @@
   <li><strong>Charts:</strong> one shared chart standard for overview, subscriptions, finance, marketing and Instagram: headline numbers with the change from the previous period, trend lines, bars, rankings and a collapsible table with the details.</li>
   <li><strong>Alerts and audit log:</strong> in-app notifications, automatic email alerts when MyHub is down or a data source stops updating, and a tamper-evident record of actions.</li>
   <li><strong>Customers and subscriptions:</strong> one list across products.</li>
+  <li><strong>Admin actions:</strong> suspend and reactivate client accounts and send courtesy access directly from MyHub, without opening each product's admin area.</li>
   <li><strong>Marketing:</strong> website visits, sign-ups and revenue by source, plus followers, views and top posts on Instagram, without personal data.</li>
 </ul>
 </section>
@@ -90,7 +91,7 @@
 </section>
 <section id="architecture">
 <h2>System Architecture</h2>
-<p>MyHub never connects to a product's database. Each product exposes a small read-only connector and decides what it shares. Alarms run outside the application, so an alert still goes out if MyHub is down. Recent hardening reduced the permissions of the web app and limited outbound network access.</p>
+<p>MyHub never connects to a product's database. Each product exposes a small connector and decides what it shares and which admin actions it accepts. Alarms run outside the application, so an alert still goes out if MyHub is down. Recent hardening reduced the permissions of the web app and limited outbound network access.</p>
 <figure class="diagram"><a href="assets/img/myhub-architecture.webp"><img src="assets/img/myhub-architecture.webp" width="2200" height="1949" alt="MyHub architecture: the owner's browser connects through CloudFront and a load balancer to a Next.js web app and a NestJS API. The API reads from MyGym, My Agenda and external sources, stores data in MongoDB Atlas, and sends metrics to CloudWatch for email alerts." loading="lazy"></a><figcaption>Select the diagram to open it full size.</figcaption></figure>
 </section>
 <section id="screenshots">
@@ -125,7 +126,7 @@
 <p>Most of the code was written by AI tools under my direction (see <a href="index.html#ai">How I use AI</a>). These are the decisions and checks I own.</p>
 <div class="two"><div class="box"><h3>Product and business</h3><ul>
   <li>The problem, scope and priorities</li>
-  <li>Product rules: read-only access to the products, no invented values, money kept per currency</li>
+  <li>Product rules: each product decides what MyHub can read and which actions it can run, no invented values, money kept per currency</li>
   <li>Privacy and cost limits</li>
   <li>Requirements for each batch of work, with limits and acceptance rules</li>
 </ul></div><div class="box"><h3>Delivery and operations</h3><ul>
@@ -163,6 +164,7 @@
   <li>Charts for overview, subscriptions, finance, marketing and Instagram</li>
   <li>Automatic email alerts</li>
   <li>Automatic check of database backup status</li>
+  <li>Admin actions: suspend, reactivate and courtesy access</li>
 </ul></div><div class="box next"><h3>Not in production yet</h3><ul>
   <li><strong>Planned:</strong> full database restore test (not done yet)</li>
   <li><strong>Planned:</strong> Meta Ads and Google Ads</li>
