@@ -58,7 +58,7 @@
 <section id="overview">
 <h2>Product Overview</h2>
 <p>MyHub brings the finances of MyGym and My Agenda into one place: revenue, recurring revenue, costs and the result per product, kept separate per currency and converted at Bank of Canada rates. It collects data from the products, Stripe, AWS, MongoDB Atlas, Bank of Canada, Google Analytics 4 and Instagram, sends alerts and keeps an audit log. It is designed to accept new products.</p>
-<p>I am its only user, and it is not sold. It mostly reads from the products; a small set of admin actions (suspend, reactivate and courtesy access) runs through each product's connector, and each product keeps its own admin area as backup access. The interface is responsive, in English and Brazilian Portuguese.</p>
+<p>I am its only user, and it is not sold. It mostly reads from the products; a small set of admin actions (suspend, reactivate and courtesy access) runs through the product's connector, turned on per product behind safeguards and enabled for MyGym today, and each product keeps its own admin area as backup access. The interface is responsive, in English and Brazilian Portuguese.</p>
 </section>
 <section id="problem">
 <h2>Business Problem</h2>
@@ -73,7 +73,7 @@
   <li><strong>Charts:</strong> one shared chart standard for overview, subscriptions, finance, marketing and Instagram: headline numbers with the change from the previous period, trend lines, bars, rankings and a collapsible table with the details.</li>
   <li><strong>Alerts and audit log:</strong> in-app notifications, automatic email alerts when MyHub is down or a data source stops updating, and a tamper-evident record of actions.</li>
   <li><strong>Customers and subscriptions:</strong> one list across products.</li>
-  <li><strong>Admin actions:</strong> suspend and reactivate client accounts and send courtesy access directly from MyHub, without opening each product's admin area.</li>
+  <li><strong>Admin actions:</strong> suspend and reactivate client accounts and send courtesy access directly from MyHub, without opening the product's admin area. Enabled for MyGym; each product is turned on separately.</li>
   <li><strong>Marketing:</strong> website visits, sign-ups and revenue by source, plus followers, views and top posts on Instagram, without personal data.</li>
 </ul>
 </section>
@@ -164,7 +164,7 @@
   <li>Charts for overview, subscriptions, finance, marketing and Instagram</li>
   <li>Automatic email alerts</li>
   <li>Automatic check of database backup status</li>
-  <li>Admin actions: suspend, reactivate and courtesy access</li>
+  <li>Admin actions for MyGym: suspend, reactivate and courtesy access</li>
 </ul></div><div class="box next"><h3>Not in production yet</h3><ul>
   <li><strong>Planned:</strong> full database restore test (not done yet)</li>
   <li><strong>Planned:</strong> Meta Ads and Google Ads</li>
