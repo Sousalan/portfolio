@@ -12,6 +12,10 @@ Every committed file is public, including this one. See `README.md` for how to u
 - English, dark theme with blue accents.
 - Plain HTML, CSS and JavaScript. No framework, paid service or tracker.
 
+## Interface
+
+- Card grids are always complete: no row may have a gap. If the number of items does not fill the columns, merge items, change the number of columns or center the last row. This applies on desktop and mobile.
+
 ## Privacy and security
 
 - Never publish credentials, account ids, internal addresses, test emails or real people's data.
